@@ -1,7 +1,6 @@
 package org.nsvformat;
 
-import java.io.*;
-import java.nio.file.Path;
+import java.io.IOException;
 
 public class Writer {
     private final java.io.Writer writer;
@@ -22,13 +21,5 @@ public class Writer {
         for (Iterable<String> row : rows) {
             writeRow(row);
         }
-    }
-
-    public static Writer fromFile(File file) throws IOException {
-        return new Writer(new BufferedWriter(new FileWriter(file)));
-    }
-
-    public static Writer fromPath(Path path) throws IOException {
-        return new Writer(new BufferedWriter(new FileWriter(path.toFile())));
     }
 }

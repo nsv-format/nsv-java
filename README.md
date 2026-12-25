@@ -117,18 +117,22 @@ while (true) {
 
 ```java
 import org.nsvformat.Writer;
-import java.io.File;
-import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 
-var writer = Writer.fromFile(new File("output.nsv"));
+try (var out = Files.newBufferedWriter(Path.of("output.nsv"))) {
+    var writer = new Writer(out);
 
-writer.writeRow(List.of("a", "b", "c"));
-writer.writeRow(List.of("d", "e", "f"));
+    writer.writeRow(List.of("a", "b", "c"));
+    writer.writeRow(List.of("d", "e", "f"));
 
-// Or write multiple rows at once
-writer.writeRows(data);
+    // Or write multiple rows at once
+    writer.writeRows(data);
+}
 ```
+
+`Writer` does not flush or close what it wraps, that's up to you.
 
 ### Structural operations (spill/unspill)
 
@@ -171,8 +175,6 @@ Iterator for row-by-row reading with resumable semantics:
 ### Writer class
 
 - `new Writer(java.io.Writer writer)` - Construct from any Writer
-- `Writer.fromFile(File file)` - Convenience factory (buffered)
-- `Writer.fromPath(Path path)` - Convenience factory (buffered)
 - `writeRow(Iterable<String> row)` - Write single row
 - `writeRows(Iterable<? extends Iterable<String>> rows)` - Write multiple rows
 
